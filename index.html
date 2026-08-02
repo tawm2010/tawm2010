@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitFlow | Gestión de hábitos y tareas</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+          <div><strong>HabitFlow</strong><span>Rutinas con foco</span></div>
+        </div>
+        <nav class="menu" aria-label="Navegación principal">
+          <a class="active" href="#dashboard">▣ Panel</a>
+          <a href="#habitos">🔥 Hábitos</a>
+          <a href="#tareas">✓ Tareas</a>
+          <a href="#calendario">◷ Calendario</a>
+          <a href="#metricas">↗ Métricas</a>
+        </nav>
+        <section class="focus-card">
+          <span class="focus-icon">🎯</span>
+          <p>Meta del mes</p>
+          <strong>Completar 85% de hábitos</strong>
+          <div class="progress"><span id="goalProgress"></span></div>
+        </section>
+      </aside>
+
+      <section class="content" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tu plataforma diaria</p>
+            <h1>Gestiona tareas, hábitos y progreso en un solo lugar.</h1>
+          </div>
+          <label class="search-box">⌕<input id="search" placeholder="Buscar tareas o hábitos" /></label>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Resumen inteligente</p>
+            <h2 id="dailySummary">Hoy vas al 0% de tu plan.</h2>
+            <p>Prioriza lo importante, marca hábitos completados y revisa tus rachas para mantener la motivación.</p>
+          </div>
+          <div class="hero-metric"><span id="bestStreak">0</span><small>días de mejor racha</small></div>
+        </section>
+
+        <section class="stats-grid" id="metricas">
+          <article><span class="stat-icon">✓</span><strong id="taskStat">0/0</strong><p>Tareas completadas</p></article>
+          <article><span class="stat-icon">🔥</span><strong id="habitStat">0/0</strong><p>Hábitos de hoy</p></article>
+          <article><span class="stat-icon">◷</span><strong>2.5h</strong><p>Tiempo enfocado</p></article>
+          <article><span class="stat-icon">↗</span><strong id="progressStat">0%</strong><p>Progreso diario</p></article>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel" id="tareas">
+            <div class="panel-heading"><div><p class="eyebrow">Lista accionable</p><h2>Tareas</h2></div></div>
+            <form class="quick-add" id="taskForm"><input id="newTask" placeholder="Nueva tarea" /><button type="submit">＋ Añadir</button></form>
+            <div class="task-list" id="taskList"></div>
+          </section>
+
+          <section class="panel" id="habitos">
+            <div class="panel-heading"><div><p class="eyebrow">Rachas saludables</p><h2>Hábitos</h2></div></div>
+            <form class="quick-add" id="habitForm"><input id="newHabit" placeholder="Nuevo hábito" /><button type="submit">＋ Añadir</button></form>
+            <div class="habit-grid" id="habitGrid"></div>
+          </section>
+        </div>
+
+        <section class="panel weekly" id="calendario">
+          <div><p class="eyebrow">Consistencia semanal</p><h2>Progreso por día</h2></div>
+          <div class="bars" id="weeklyBars" aria-label="Gráfico semanal de progreso"></div>
+        </section>
+      </section>
+    </main>
+    <script src="src/app.js"></script>
+  </body>
+</html>
